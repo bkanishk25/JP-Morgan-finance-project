@@ -529,7 +529,7 @@ vin("date", "Valuation date", "=DATE(2026,11,20)", "mmm d, yyyy", "Model date", 
 vin("px", "Current share price ($)", 338.21, USD2, "JPM close on Nov 16, 2026 (MarketChameleon)", fill=YELLOW)
 assert vr["px"] == 6, vr  # Capital sheet links to Valuation!$C$6
 vin("rf", "Risk-free rate (10-yr UST)", 0.0512, PCT2, "10-yr Treasury 5.12% on Nov 16, 2026 (FRED via MarketXLS)")
-vin("beta", "Equity beta", 1.02, "0.00", "5Y monthly beta vs. S&P 500, Yahoo Finance (user-provided, Nov 20, 2026)")
+vin("beta", "Equity beta", 1.02, "0.00", "5Y monthly beta vs. S&P 500, Yahoo Finance, as of Nov 20, 2026")
 vin("erp", "Equity risk premium", 0.045, PCT2, "Implied US ERP ~4.0-4.5% (Damodaran-style estimate)")
 vin("ke", "Cost of equity (CAPM)", f"=C{vr['rf']}+C{vr['beta']}*C{vr['erp']}", PCT2, "Calc: Rf + beta x ERP", BLACK)
 vin("g", "Terminal growth rate", 0.04, PCT2, "Long-run nominal growth; must stay below cost of equity", fill=YELLOW)
@@ -778,7 +778,7 @@ srcs = [
     ("4Q26 NII guidance (~$28B)", "3Q26 earnings call highlights, MarketBeat, Oct 13, 2026"),
     ("Share price $338.21 (Nov 16, 2026 close)", "MarketChameleon JPM summary, https://marketchameleon.com/Overview/JPM/Summary/"),
     ("10-yr Treasury 5.12% (Nov 16, 2026)", "MarketXLS / FRED, https://marketxls.com/indicators/10-year-treasury-yield"),
-    ("Equity beta 1.02 (5Y monthly)", "Yahoo Finance, provided by user on Nov 20, 2026"),
+    ("Equity beta 1.02 (5Y monthly)", "Yahoo Finance, 5Y monthly beta vs. S&P 500, as of Nov 20, 2026"),
     ("Equity risk premium, scenario drivers, 4Q26 estimates", "Analyst assumptions (documented on Assumptions and Valuation tabs)"),
 ]
 for i, (a, b) in enumerate(srcs):
